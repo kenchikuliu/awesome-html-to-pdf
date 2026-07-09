@@ -1,0 +1,19 @@
+{
+  "name": "benchmarks",
+  "version": "1.0.0",
+  "description": "Exploration to find the **fastest** and the **most feature-full** Markdown-to-PDF tool. Each candidate converts the same `sample.md` (a feature-rich document) to PDF.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@marp-team/marp-cli": "^4.4.1",
+    "markdown-pdf": "^11.0.0",
+    "md-to-pdf": "^5.2.5",
+    "mdpdf": "^3.1.0"
+  }
+}

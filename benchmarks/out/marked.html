@@ -1,0 +1,71 @@
+<!--
+Markdown → PDF benchmark sample.
+Exercises: headings, TOC, tables, fenced code, images (inline SVG, offline),
+custom CSS, a manual page break, raw HTML, and math (where supported).
+-->
+<h1 id="benchmark-sample-document">Benchmark Sample Document</h1>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#heading-one">Heading One</a></li>
+<li><a href="#heading-two">Heading Two</a></li>
+<li><a href="#a-table">A Table</a></li>
+<li><a href="#code-block">Code Block</a></li>
+<li><a href="#an-image">An Image</a></li>
+<li><a href="#custom-css">Custom CSS</a></li>
+<li><a href="#math">Math</a></li>
+</ul>
+<h2 id="heading-one">Heading One</h2>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua.</p>
+<h2 id="heading-two">Heading Two</h2>
+<p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+<h2 id="a-table">A Table</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th align="center">Supported</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tables</td>
+<td align="center">yes</td>
+<td>GitHub flavored</td>
+</tr>
+<tr>
+<td>Code</td>
+<td align="center">yes</td>
+<td>Syntax highlighted</td>
+</tr>
+<tr>
+<td>Page break</td>
+<td align="center">yes</td>
+<td>See below</td>
+</tr>
+</tbody></table>
+<h2 id="code-block">Code Block</h2>
+<pre><code class="language-js">function greet(name) {
+  // a comment to test highlighting
+  return `Hello, ${name}!`;
+}
+console.log(greet(&quot;PDF&quot;));
+</code></pre>
+<h2 id="an-image">An Image</h2>
+<p>![inline svg](data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60"><rect width="120" height="60" fill="%23cde"/><text x="10" y="35" font-size="16">SVG</text></svg>)</p>
+<h2 id="custom-css">Custom CSS</h2>
+<div style="color:#b00;font-weight:bold">This text should be red and bold.</div>
+
+<h2 id="page-break">Page Break</h2>
+<div style="page-break-before:always"></div>
+
+<h2 id="math">Math</h2>
+<p>Inline math: $E = mc^2$. Display math:</p>
+<p>$$
+\int_0^\infty e^{-x^2},dx = \frac{\sqrt{\pi}}{2}
+$$</p>
+<h2 id="raw-html">Raw HTML</h2>
+<blockquote>Raw HTML blockquote to test passthrough.</blockquote>
+
+<p>End of sample.</p>
+
