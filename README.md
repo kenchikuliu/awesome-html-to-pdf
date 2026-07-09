@@ -12,19 +12,20 @@ A curated list of awesome libraries, tools, and resources for converting HTML to
 - [Java](#java)
 - [C# / .NET](#c--net)
 - [Rust](#rust)
-- [Markdown to PDF](#markdown-to-pdf)
-- [Docker & APIs](#docker--apis)
 - [Kotlin & Scala (JVM)](#kotlin--scala-jvm)
 - [Elixir](#elixir)
 - [Dart](#dart)
 - [R](#r)
 - [Perl](#perl)
 - [C / C++](#c--c)
+- [HTML to Markdown](#html-to-markdown)
 - [Markdown to PDF](#markdown-to-pdf)
+- [Online Services, Docker & APIs](#online-services-docker--apis)
 - [Print-CSS & Browser Libraries](#print-css--browser-libraries)
 - [Specifications & Standards](#specifications--standards)
 - [Low-Level PDF Libraries](#low-level-pdf-libraries)
 - [Engine Comparison](#engine-comparison)
+- [Language Coverage Matrix](#language-coverage-matrix)
 - [Approaches: Pros and Cons](#approaches-pros-and-cons)
 
 ---
@@ -90,21 +91,104 @@ Tools that can be used across any language via CLI or API.
 * [headless_chrome](https://github.com/rust-headless-chrome/rust-headless-chrome) - A high-level API to control headless Chrome or Chromium over the DevTools Protocol. Can be used for printing to PDF.
 * [wkhtmltopdf-rs](https://github.com/wkhtmltopdf/wkhtmltopdf-rs) - Rust bindings for the `wkhtmltopdf` C bindings.
 
+## HTML to Markdown
+
+Convert raw HTML back into clean Markdown. Most of these also ship a CLI.
+
+### JavaScript / Node.js
+* [Turndown](https://github.com/mixmark-io/turndown) - The most popular HTML→Markdown converter for Node.js and the browser; pluggable rules (GFM via `turndown-plugin-gfm`).
+* [node-html-markdown](https://github.com/crosstype/node-html-markdown) - Fast, spec-compliant HTML→Markdown for Node.js with custom per-tag translators.
+* [mdream](https://github.com/harlan-zw/mdream) - Zero-dependency, LLM-optimized, streaming HTML→Markdown (pure JS + Rust/WASM engine); up to 2x fewer tokens than Turndown.
+* [h2m-parser](https://github.com/gustavovalverde/h2m-parser) - Fast HTML→Markdown parser with Mozilla Readability extraction and a streaming renderer.
+* [html-to-markdown (Kreuzberg)](https://github.com/kreuzberg-dev/html-to-markdown) - High-performance, CommonMark-compliant converter powered by a shared Rust core (Node.js NAPI bindings).
+
+### Python
+* [html2text](https://github.com/Alir3z4/html2text) - Mature Python HTML→text/Markdown converter.
+* [markdownify](https://github.com/matthewwithanm/python-markdownify) - Convert HTML to Markdown in Python with a clean API.
+* [html-to-markdown (Kreuzberg)](https://pypi.org/project/html-to-markdown/) - Python wheel powered by the shared Rust core (byte-identical output across runtimes).
+* [inscriptis](https://github.com/webis-de/inscriptis) - HTML to formatted text/Markdown with nested-table and list support.
+* [trafilatura](https://github.com/adbar/trafilatura) - Web-page extraction (main text + metadata) with Markdown output.
+* [pyhtml2md](https://pypi.org/project/pyhtml2md/) - Python bindings for the fast C++ `html2md` library.
+
+### PHP
+* [thephpleague/html-to-markdown](https://github.com/thephpleague/html-to-markdown) - The PHP League's battle-tested HTML→Markdown converter.
+* [goldziher/html-to-markdown (Kreuzberg)](https://packagist.org/packages/goldziher/html-to-markdown) - Native PHP extension (Rust/ext-php-rs) backed by the shared engine.
+
+### Ruby
+* [reverse_markdown](https://github.com/xijo/reverse_markdown) - Ruby gem to convert HTML into Markdown.
+* [html-to-markdown (Kreuzberg)](https://rubygems.org/gems/html-to-markdown) - Ruby gem powered by the shared Rust core.
+
+### Go
+* [JohannesKaufmann/html-to-markdown](https://github.com/JohannesKaufmann/html-to-markdown) - Robust Go converter; streaming via `io.Reader` and custom HTML rules.
+* [gohtml2md](https://github.com/matcornic/gohtml2md) - Golang HTML→Markdown converter with template support.
+
+### Java
+* [flexmark-java](https://github.com/vsch/flexmark-java) - Java Markdown parser/wiki engine that can emit Markdown from parsed HTML.
+* [html-to-markdown (Kreuzberg)](https://central.sonatype.com/artifact/dev.kreuzberg/html-to-markdown) - Maven Central artifact backed by the Rust core.
+
+### C# / .NET
+* [ReverseMarkdown](https://github.com/mysticmind/reversemarkdown-net) - .NET library to convert HTML to Markdown.
+* [KreuzbergDev.HtmlToMarkdown](https://github.com/kreuzberg-dev/html-to-markdown) - NuGet package backed by the shared Rust core.
+
+### Rust
+* [html2md](https://github.com/strangelove-ventures/html2md) - Convert HTML to Markdown in Rust.
+* [htmd](https://github.com/district10/htmd) - HTML to Markdown converter in Rust.
+* [html-to-markdown-rs (Kreuzberg)](https://crates.io/crates/html-to-markdown-rs) - The Rust crate behind the shared engine.
+* [mdream (Rust)](https://crates.io/crates/mdream) - Native Rust HTML→Markdown engine with a CLI.
+
+### Elixir / Dart / R / Kotlin / Swift
+* [html_to_markdown (Elixir)](https://hex.pm/packages/html_to_markdown) - Elixir bindings for the Kreuzberg engine.
+* [h2m (Dart)](https://pub.dev/packages/h2m) - Dart/Flutter bindings for the Kreuzberg engine.
+* [htmltomarkdown (R)](https://kreuzberg-dev.r-universe.dev/) - R package for the Kreuzberg engine.
+* [Kreuzberg Kotlin/Android](https://central.sonatype.com/artifact/dev.kreuzberg/html-to-markdown-android) - Maven Central artifact for Android/JVM.
+
+### CLI / Cross-language
+* [Pandoc](https://pandoc.org/) - `pandoc input.html -f html -t markdown` converts HTML to Markdown.
+* [html-to-markdown-cli (Kreuzberg)](https://crates.io/crates/html-to-markdown-cli) - Fast standalone CLI (`cargo install html-to-markdown-cli`).
+
 ## Markdown to PDF
 
-While technically rendering Markdown to HTML and then to PDF, these tools streamline the process specifically for Markdown documents.
+Markdown-specific converters (most render Markdown → HTML → PDF, or parse Markdown directly). The per-language HTML→PDF libraries above (Puppeteer, WeasyPrint, etc.) also apply since they sit one step upstream.
 
-* [Pandoc](https://pandoc.org/) - A universal document converter. Can convert Markdown to PDF using various engines (like wkhtmltopdf, WeasyPrint, or pdflatex).
-* [md-to-pdf](https://github.com/simonhaenisch/md-to-pdf) - Hackable CLI and API to convert Markdown to PDF using Puppeteer.
-* [markdown-pdf](https://github.com/alanshaw/markdown-pdf) - Node module that converts Markdown files to PDFs.
-* [Marp](https://marp.app/) - Markdown Presentation Ecosystem. Great for converting Markdown slides into PDF formats.
+### JavaScript / Node.js
+* [md-to-pdf](https://github.com/simonhaenisch/md-to-pdf) - Hackable Node.js CLI/API using Puppeteer; custom CSS, headers/footers, page sizes.
+* [mdpdf](https://github.com/BlueHatbRit/mdpdf) - Simple Markdown → PDF for Node.
+* [md-bookify](https://www.npmjs.com/package/md-bookify) - CLI + MCP server; Markdown → PDF/EPUB with Prism highlighting, KaTeX math, and GFM.
+* [@speajus/markdown-to-pdf](https://www.npmjs.com/package/@speajus/markdown-to-pdf) - TypeScript library built on marked + PDFKit; Mermaid diagrams, images, syntax highlighting.
+* [mdpdf-core](https://codeberg.org/gllm/mdpdf-core) - Pure-JS Markdown → print-ready PDF (pdf-lib/pdfkit); no Chromium, with outlines, footnotes, and pagination.
+* [md-preview-pdf](https://github.com/anuragkr29/md-preview-pdf) - High-fidelity Markdown → PDF via Puppeteer; Mermaid, KaTeX, 150+ languages, multiple themes.
+* [remark-pdf](https://github.com/inokawa/remark-pdf) - remark plugin compiling Markdown → PDF/A using pdfkit (no Chromium; works in browser/Node).
+* [markdown-pdf (alanshaw)](https://github.com/alanshaw/markdown-pdf) - Node module rendering Markdown to PDF. *(Note: relies on deprecated PhantomJS; often non-functional.)*
 
-## Docker & APIs
+### Python
+* [inkmd](https://github.com/eagredev/inkmd) - Pure-Python Markdown → PDF compiler, zero dependencies, deterministic, no browser required.
+* [WeasyPrint + Markdown](https://github.com/Kozea/WeasyPrint) - Render Markdown (via `markdown`/`mistune`) to HTML, then to PDF with print-CSS (see Python section).
+* [xhtml2pdf](https://github.com/xhtml2pdf/xhtml2pdf) - Pure-Python HTML/CSS → PDF usable from Markdown via a renderer.
 
-Ready-to-use Docker images and self-hosted APIs for PDF generation.
+### Cross-language / CLI
+* [Pandoc](https://pandoc.org/) - `pandoc input.md -o out.pdf` via LaTeX, WeasyPrint, wkhtmltopdf, pagedjs, or Chromium.
+* [Marp](https://marp.app/) - Markdown presentation ecosystem; exports slides to PDF.
+* [grip](https://github.com/joeyespo/grip) - Renders GitHub-flavored Markdown; pair with Print-to-PDF for faithful GitHub-style output.
+* [marked + Chromium](https://marked.js.org/) - `marked` → HTML → headless Chromium `--print-to-pdf`.
 
-* [Gotenberg](https://gotenberg.dev/) - A Docker-powered stateless API for PDF generation. Uses Chromium and LibreOffice under the hood. Very popular for microservice architectures.
-* [Browserless](https://www.browserless.io/) - A cloud or self-hosted service for running headless Chrome workloads, including heavy PDF generation.
+### Desktop apps
+* [Typora](https://typora.io/), [Obsidian](https://obsidian.md/), [Marked 2](https://marked2app.com/) - Editors with built-in Markdown → PDF export.
+
+## Online Services, Docker & APIs
+
+Ready-to-use Docker images, online SaaS APIs, and web editors for PDF generation.
+
+* **SaaS APIs:**
+  * [DocRaptor](https://docraptor.com/) - High-quality HTML-to-PDF API powered by the commercial PrinceXML engine.
+  * [Api2Pdf](https://www.api2pdf.com/) - REST API wrapper around wkhtmltopdf, Headless Chrome, and LibreOffice.
+  * [PDFShift](https://pdfshift.io/) - Developer-friendly HTML to PDF conversion API.
+  * [Sejda](https://www.sejda.com/html-to-pdf) - Online tool and developer API for converting HTML/Markdown to PDF.
+* **Online Editors:**
+  * [Dillinger](https://dillinger.io/) - A cloud-enabled, HTML5, buzzword-ridden Markdown editor that exports directly to PDF.
+  * [StackEdit](https://stackedit.io/) - In-browser Markdown editor with powerful PDF export functionality.
+* **Docker & Self-Hosted:**
+  * [Gotenberg](https://gotenberg.dev/) - A Docker-powered stateless API for PDF generation. Uses Chromium and LibreOffice under the hood. Very popular for microservice architectures.
+  * [Browserless](https://www.browserless.io/) - A cloud or self-hosted service for running headless Chrome workloads, including heavy PDF generation.
 
 ## Kotlin & Scala (JVM)
 
@@ -135,17 +219,7 @@ Ready-to-use Docker images and self-hosted APIs for PDF generation.
 ## C / C++
 
 * [wkhtmltopdf (libwkhtmltox)](https://github.com/wkhtmltopdf/wkhtmltopdf) - The C++ library and `libwkhtmltox` C API behind the `wkhtmltopdf` CLI tool; embeddable directly in C/C++ apps.
-* [litehtml](https://github.com/litehtml/litehtml) - Lightweight HTML/CSS rendering engine in C++ (pair it with a container like `litebrowser`/`wkhtmltox` to produce PDFs).
-
-## Markdown to PDF
-
-Tools that convert Markdown (often via HTML) straight to PDF:
-
-* [Pandoc](https://pandoc.org/) - The universal document converter. Turns Markdown into PDF via LaTeX, `wkhtmltopdf`, or headless Chromium (`--pdf-engine`).
-* [md-to-pdf](https://github.com/simonhaenisch/md-to-pdf) - Node.js CLI/library using Chromium headless; supports custom CSS, page sizes, and headers/footers.
-* [markdown-pdf](https://github.com/alanshaw/markdown-pdf) - Node.js tool that renders Markdown to PDF using a headless browser.
-* [mdpdf](https://github.com/BlueHatbRit/mdpdf) - Simple Python/Node utility for converting Markdown files to PDF.
-* [grip](https://github.com/joeyespo/grip) - Renders GitHub-flavored Markdown locally; pair with a "Print to PDF" step for faithful GitHub-style output.
+ * [litehtml](https://github.com/litehtml/litehtml) - Lightweight HTML/CSS rendering engine in C++ (pair it with a container like `litebrowser`/`wkhtmltox` to produce PDFs).
 
 ## Print-CSS & Browser Libraries
 

@@ -1,7 +1,9 @@
 # Benchmarks: Markdown → PDF Utilities
 
 Exploration to find the **fastest** and the **most feature-full** Markdown-to-PDF
-tool. Each candidate converts the same `sample.md` (a feature-rich document) to PDF.
+tool. Each candidate converts two documents: `sample.md` (light) and
+`sample-heavy.md` (heavy code blocks, many images, nested tables, definition
+lists, footnotes, task lists, raw HTML + custom CSS, math, and volume).
 
 ## Methodology
 
@@ -52,3 +54,52 @@ Results are written to `benchmarks/results.md`.
 
 > Dynamic results (timing, pages, file size) for tools that actually ran are
 > appended to `results.md` by `run.sh`.
+
+## Cross-language coverage
+
+| Language / Runtime | Tools benchmarked |
+| ------------------ | ----------------- |
+| JavaScript (Node)  | md-to-pdf, mdpdf, marked+chromium, pandoc→pagedjs-cli |
+| Python             | grip+chromium, weasyprint(md) |
+| Pandoc (Haskell CLI) | pandoc→weasyprint |
+
+## Latest run (this machine)
+
+<!-- LATEST-RUN-START -->
+# Benchmark Results
+
+| Sample | Tool | Ready | Time (s) | Pages | Size (KB) | Text? | Feature score |
+| ------ | ---- | ----- | -------- | ----- | --------- | ----- | ------------- |
+| sample | md-to-pdf | yes | 6.146677221 |           2 | 64 | yes | 8 |
+| sample | mdpdf | yes | 4.787225799 |           3 | 68 | yes | 7 |
+| sample | grip+chromium | yes | 6.225611570 |           2 | 60 | yes | 8 |
+| sample | pandoc+weasyprint | yes | 3.278309844 |           3 | 28 | yes | 9 |
+| sample | pandoc+pagedjs-cli | yes | 5.300979460 |           3 | 52 | yes | 10 |
+| sample | weasyprint-md | yes | 2.434039603 |           3 | 20 | yes | 8 |
+| sample | marked+chromium | yes | 7.171444293 |           3 | 64 | yes | 8 |
+| sample-heavy | md-to-pdf | yes | 12.432050065 |           5 | 152 | yes | 8 |
+| sample-heavy | mdpdf | yes | 6.786950705 |           5 | 148 | yes | 7 |
+| sample-heavy | grip+chromium | yes | 6.899034881 |           6 | 164 | yes | 8 |
+| sample-heavy | pandoc+weasyprint | yes | 4.343103289 |           7 | 64 | yes | 9 |
+| sample-heavy | pandoc+pagedjs-cli | yes | 4.531955473 |           7 | 104 | yes | 10 |
+| sample-heavy | weasyprint-md | yes | 2.127145479 |           6 | 36 | yes | 8 |
+| sample-heavy | marked+chromium | yes | 2.993051837 |           5 | 100 | yes | 8 |
+
+## Verdict (complex / heavy sample)
+
+- **Fastest:** weasyprint-md (2.127145479s)
+- **Most feature-full:** pandoc+pagedjs-cli (score 10/10)
+
+## Notes
+
+All ready tools produced a valid PDF.
+- Engines not available in this environment (need apt / system libs) and excluded:
+  `pandoc+latex` (TeX Live), `pandoc+wkhtmltopdf` (wkhtmltopdf), and
+  `markdown-pdf` (depends on deprecated PhantomJS, non-functional).
+<!-- LATEST-RUN-END -->
+
+> Install notes: Pandoc was fetched as a static binary (`~/.local/bin/pandoc`);
+> WeasyPrint/grip via `pip3 --break-system-packages`; Node tools via
+> `npm i -g` with `PUPPETEER_SKIP_DOWNLOAD=true` + a `--no-sandbox` Chromium
+> wrapper (`chromium-nosandbox`) exported as `PUPPETEER_EXECUTABLE_PATH`.
+

@@ -1,71 +1,188 @@
-<!--
-Markdown → PDF benchmark sample.
-Exercises: headings, TOC, tables, fenced code, images (inline SVG, offline),
-custom CSS, a manual page break, raw HTML, and math (where supported).
--->
-<h1 id="benchmark-sample-document">Benchmark Sample Document</h1>
-<h2 id="table-of-contents">Table of Contents</h2>
-<ul>
-<li><a href="#heading-one">Heading One</a></li>
-<li><a href="#heading-two">Heading Two</a></li>
-<li><a href="#a-table">A Table</a></li>
-<li><a href="#code-block">Code Block</a></li>
-<li><a href="#an-image">An Image</a></li>
-<li><a href="#custom-css">Custom CSS</a></li>
-<li><a href="#math">Math</a></li>
-</ul>
-<h2 id="heading-one">Heading One</h2>
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-incididunt ut labore et dolore magna aliqua.</p>
-<h2 id="heading-two">Heading Two</h2>
-<p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
-<h2 id="a-table">A Table</h2>
+<h1 id="benchmark-sample-complex-markdown-file">Benchmark Sample: Complex Markdown File</h1>
+<p>This is a <strong>highly complex</strong> Markdown document designed to stress-test HTML-to-PDF rendering engines. It contains images, complex tables, many code blocks, inline HTML, and nested blockquotes.</p>
+<h2 id="1-imagery-and-media">1. Imagery and Media</h2>
+<p>Rendering images forces the engine to handle network requests (if remote) or base64 decoding (if local), and allocate proper spacing.</p>
+<p><img src="https://picsum.photos/800/400" alt="A random placeholder image">
+<img src="https://picsum.photos/800/400?grayscale" alt="Another placeholder" style="border: 5px solid #333; border-radius: 10px; width: 100%;"></p>
+<h2 id="2-large-data-tables">2. Large Data Tables</h2>
+<p>Engines must calculate column widths across page breaks for tables.</p>
 <table>
 <thead>
 <tr>
-<th>Feature</th>
-<th align="center">Supported</th>
-<th>Notes</th>
+<th>ID</th>
+<th>Username</th>
+<th>Role</th>
+<th>Email</th>
+<th>Status</th>
+<th>Last Login</th>
+<th>Permissions</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Tables</td>
-<td align="center">yes</td>
-<td>GitHub flavored</td>
+<td>1</td>
+<td>admin</td>
+<td>SuperAdmin</td>
+<td><a href="mailto:&#97;&#x64;&#x6d;&#105;&#110;&#64;&#x65;&#x78;&#x61;&#109;&#x70;&#x6c;&#x65;&#x2e;&#99;&#111;&#109;">&#97;&#x64;&#x6d;&#105;&#110;&#64;&#x65;&#x78;&#x61;&#109;&#x70;&#x6c;&#x65;&#x2e;&#99;&#111;&#109;</a></td>
+<td>Active</td>
+<td>2024-01-01</td>
+<td>ALL</td>
 </tr>
 <tr>
-<td>Code</td>
-<td align="center">yes</td>
-<td>Syntax highlighted</td>
+<td>2</td>
+<td>user_1</td>
+<td>Member</td>
+<td><a href="mailto:&#117;&#x73;&#101;&#x72;&#49;&#64;&#101;&#x78;&#x61;&#x6d;&#112;&#x6c;&#x65;&#x2e;&#99;&#x6f;&#x6d;">&#117;&#x73;&#101;&#x72;&#49;&#64;&#101;&#x78;&#x61;&#x6d;&#112;&#x6c;&#x65;&#x2e;&#99;&#x6f;&#x6d;</a></td>
+<td>Pending</td>
+<td>2024-02-15</td>
+<td>READ</td>
 </tr>
 <tr>
-<td>Page break</td>
-<td align="center">yes</td>
-<td>See below</td>
+<td>3</td>
+<td>user_2</td>
+<td>Member</td>
+<td><a href="mailto:&#117;&#x73;&#101;&#114;&#50;&#64;&#x65;&#120;&#97;&#109;&#x70;&#x6c;&#101;&#x2e;&#99;&#111;&#109;">&#117;&#x73;&#101;&#114;&#50;&#64;&#x65;&#120;&#97;&#109;&#x70;&#x6c;&#101;&#x2e;&#99;&#111;&#109;</a></td>
+<td>Active</td>
+<td>2024-03-10</td>
+<td>READ, WRITE</td>
+</tr>
+<tr>
+<td>4</td>
+<td>dev_1</td>
+<td>Developer</td>
+<td><a href="mailto:&#100;&#x65;&#118;&#49;&#64;&#x65;&#120;&#97;&#x6d;&#x70;&#108;&#101;&#46;&#99;&#111;&#109;">&#100;&#x65;&#118;&#49;&#64;&#x65;&#120;&#97;&#x6d;&#x70;&#108;&#101;&#46;&#99;&#111;&#109;</a></td>
+<td>Active</td>
+<td>2024-03-20</td>
+<td>READ, WRITE, EXECUTE</td>
+</tr>
+<tr>
+<td>5</td>
+<td>guest_1</td>
+<td>Guest</td>
+<td><a href="mailto:&#x67;&#117;&#101;&#115;&#x74;&#x31;&#64;&#101;&#120;&#x61;&#109;&#x70;&#x6c;&#x65;&#x2e;&#x63;&#x6f;&#109;">&#x67;&#117;&#101;&#115;&#x74;&#x31;&#64;&#101;&#120;&#x61;&#109;&#x70;&#x6c;&#x65;&#x2e;&#x63;&#x6f;&#109;</a></td>
+<td>Inactive</td>
+<td>2023-12-01</td>
+<td>NONE</td>
+</tr>
+<tr>
+<td>6</td>
+<td>admin_2</td>
+<td>Admin</td>
+<td><a href="mailto:&#x61;&#100;&#109;&#105;&#x6e;&#50;&#64;&#101;&#120;&#97;&#x6d;&#x70;&#108;&#x65;&#46;&#99;&#x6f;&#109;">&#x61;&#100;&#109;&#105;&#x6e;&#50;&#64;&#101;&#120;&#97;&#x6d;&#x70;&#108;&#x65;&#46;&#99;&#x6f;&#109;</a></td>
+<td>Active</td>
+<td>2024-04-01</td>
+<td>ALL</td>
+</tr>
+<tr>
+<td>7</td>
+<td>user_3</td>
+<td>Member</td>
+<td><a href="mailto:&#x75;&#x73;&#x65;&#114;&#51;&#64;&#x65;&#x78;&#97;&#x6d;&#112;&#108;&#101;&#x2e;&#x63;&#x6f;&#109;">&#x75;&#x73;&#x65;&#114;&#51;&#64;&#x65;&#x78;&#97;&#x6d;&#112;&#108;&#101;&#x2e;&#x63;&#x6f;&#109;</a></td>
+<td>Active</td>
+<td>2024-04-05</td>
+<td>READ</td>
+</tr>
+<tr>
+<td>8</td>
+<td>user_4</td>
+<td>Member</td>
+<td><a href="mailto:&#117;&#115;&#x65;&#114;&#x34;&#x40;&#101;&#120;&#x61;&#x6d;&#x70;&#108;&#x65;&#46;&#99;&#111;&#x6d;">&#117;&#115;&#x65;&#114;&#x34;&#x40;&#101;&#120;&#x61;&#x6d;&#x70;&#108;&#x65;&#46;&#99;&#111;&#x6d;</a></td>
+<td>Banned</td>
+<td>2024-01-10</td>
+<td>NONE</td>
 </tr>
 </tbody></table>
-<h2 id="code-block">Code Block</h2>
-<pre><code class="language-js">function greet(name) {
-  // a comment to test highlighting
-  return `Hello, ${name}!`;
-}
-console.log(greet(&quot;PDF&quot;));
+<h2 id="3-deeply-nested-blockquotes-and-lists">3. Deeply Nested Blockquotes and Lists</h2>
+<blockquote>
+<p>Level 1 Quote: The quick brown fox</p>
+<blockquote>
+<p>Level 2 Quote: Jumps over the lazy</p>
+<blockquote>
+<p>Level 3 Quote: Dog.</p>
+<blockquote>
+<p>Level 4 Quote: <em>And the dog woke up.</em></p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<ul>
+<li>Unordered List Item A<ul>
+<li>Sub-item A.1<ul>
+<li>Sub-sub-item A.1.1<ol>
+<li>Numbered item inside unordered list</li>
+<li>Another numbered item</li>
+</ol>
+</li>
+</ul>
+</li>
+<li>Sub-item A.2</li>
+</ul>
+</li>
+<li>Unordered List Item B</li>
+</ul>
+<h2 id="4-heavy-code-blocks-syntax-highlighting">4. Heavy Code Blocks (Syntax Highlighting)</h2>
+<h3 id="python-algorithms">Python (Algorithms)</h3>
+<pre><code class="language-python">def fibonacci_memo(n, memo={}):
+    if n in memo: return memo[n]
+    if n &lt;= 2: return 1
+    memo[n] = fibonacci_memo(n-1, memo) + fibonacci_memo(n-2, memo)
+    return memo[n]
+
+print([fibonacci_memo(i) for i in range(1, 100)])
 </code></pre>
-<h2 id="an-image">An Image</h2>
-<p>![inline svg](data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60"><rect width="120" height="60" fill="%23cde"/><text x="10" y="35" font-size="16">SVG</text></svg>)</p>
-<h2 id="custom-css">Custom CSS</h2>
-<div style="color:#b00;font-weight:bold">This text should be red and bold.</div>
+<h3 id="rust-systems">Rust (Systems)</h3>
+<pre><code class="language-rust">use std::thread;
+use std::time::Duration;
 
-<h2 id="page-break">Page Break</h2>
-<div style="page-break-before:always"></div>
+fn main() {
+    let handle = thread::spawn(|| {
+        for i in 1..10 {
+            println!(&quot;hi number {} from the spawned thread!&quot;, i);
+            thread::sleep(Duration::from_millis(1));
+        }
+    });
 
-<h2 id="math">Math</h2>
-<p>Inline math: $E = mc^2$. Display math:</p>
-<p>$$
-\int_0^\infty e^{-x^2},dx = \frac{\sqrt{\pi}}{2}
-$$</p>
-<h2 id="raw-html">Raw HTML</h2>
-<blockquote>Raw HTML blockquote to test passthrough.</blockquote>
+    for i in 1..5 {
+        println!(&quot;hi number {} from the main thread!&quot;, i);
+        thread::sleep(Duration::from_millis(1));
+    }
 
-<p>End of sample.</p>
+    handle.join().unwrap();
+}
+</code></pre>
+<h3 id="web-htmljscss">Web (HTML/JS/CSS)</h3>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f0f0f0;
+}
+.box {
+  width: 100px;
+  height: 100px;
+  background-color: red;
+  transition: transform 0.3s;
+}
+.box:hover {
+  transform: scale(1.5) rotate(45deg);
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;div class=&quot;box&quot; onclick=&quot;alert(&#39;Clicked!&#39;)&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h2 id="5-inline-formatting-and-math">5. Inline Formatting and Math</h2>
+<p>This checks if the engine handles standard inline elements:
+You can use <strong>bold</strong>, <em>italic</em>, <del>strikethrough</del>, <code>inline code</code>, and <a href="https://github.com">links</a>.
+Some engines support MathJax or KaTeX out of the box: $E=mc^2$ or $\int_0^\infty x^2 dx$.</p>
+<hr>
+<p><strong>End of Benchmark Sample</strong></p>
 
